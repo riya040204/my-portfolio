@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Riya Patel – Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Riya Patel builds AI-powered, real-time web apps with React, Node.js, WebRTC, Docker and Kubernetes."
+    />
+    <meta name="theme-color" content="#fffafb" />
+    <meta property="og:title" content="Riya Patel – Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="AI-powered, real-time web apps. React, Node.js, WebRTC, Docker, Kubernetes."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23fde8ee'/><text x='50' y='67' font-size='54' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%23b8416d'>R</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== THEME: change these 4 colors to re-skin the whole site ===== */
+      :root {
+        --bg: #fffafb;
+        --g1: #2b1620;
+        --g2: #e58fa6;
+        --g3: #b8416d;
+        --text: #2b1620;
+        --muted: #7d646d;
+        --line: rgba(43, 22, 32, 0.14);
+        --font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+        --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+        --pad: clamp(20px, 4.5vw, 64px);
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      html.lock {
+        overflow: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font: 300 1.1rem/1.65 var(--font);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 2px solid var(--g3);
+        outline-offset: 4px;
+        border-radius: 6px;
+      }
+      ::selection {
+        background: var(--g3);
+        color: var(--bg);
+      }
+      h1,
+      h2,
+      h3,
+      .words,
+      .plist b,
+      .shot .nm,
+      .pre b,
+      .logo {
+        font-family: var(--serif);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1;
+      }
+      h1 em,
+      h2 em {
+        font-style: italic;
+        color: var(--g3);
+      }
+      .wrap {
+        padding: 0 var(--pad);
+        max-width: 1500px;
+        margin: 0 auto;
+      }
+      .mask {
+        overflow: hidden;
+        padding-bottom: 0.12em;
+      }
+      .mask > span {
+        display: block;
+      }
+
+      /* preloader (only shown when GSAP loaded) */
+      .pre {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: var(--bg);
+        display: none;
+        place-items: center;
+      }
+      .g .pre {
+        display: grid;
+      }
+      .pre b {
+        font: 400 clamp(5rem, 18vw, 14rem)/1 var(--serif);
+        letter-spacing: -0.03em;
+        color: var(--g3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* nav */
+      .nav {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(22px + env(safe-area-inset-top, 0px)) var(--pad) 22px;
+      }
+      .logo {
+        font-size: 2rem;
+        letter-spacing: 0;
+      }
+      .logo span {
+        color: rgba(43, 22, 32, 0.5);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--text);
+        color: var(--bg);
+        padding: 15px 30px;
+        border-radius: 999px;
+        font-weight: 500;
+        font-size: 1rem;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        will-change: transform;
+      }
+      .pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--bg);
+      }
+      .pill:hover {
+        background: var(--g3);
+      }
+      .pill.ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      .pill.ghost::before {
+        display: none;
+      }
+      .pill.ghost:hover {
+        border-color: var(--g3);
+        color: var(--g3);
+      }
+
+      /* nav colors over the light hero */
+      .nav.lt .logo {
+        color: var(--g1);
+      }
+      .nav.lt .logo span {
+        color: rgba(43, 22, 32, 0.5);
+      }
+      .nav.lt .pill {
+        background: var(--g1);
+        color: #fff;
+      }
+      .nav.lt .pill::before {
+        background: #fff;
+      }
+      .nav.lt .pill:hover {
+        background: var(--g2);
+      }
+
+      /* hero: light mist so the white-background portrait blends in */
+      .hero {
+        --W: min(40vw, 560px);
+        position: relative;
+        min-height: 100svh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        color: var(--g1);
+        border-radius: 0 0 clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px);
+        background:
+          radial-gradient(60% 70% at 72% 40%, #fff 0, transparent 70%),
+          linear-gradient(160deg, #fde8ee 0, #f9d3de 58%, #f2adc1 100%);
+      }
+      .ring {
+        position: absolute;
+        width: calc(var(--W) * 1.3);
+        aspect-ratio: 1;
+        right: calc(12vw - var(--W) * 0.15);
+        top: 9%;
+        border: 1px solid rgba(184, 65, 109, 0.3);
+        border-radius: 50%;
+        animation: breath 9s ease-in-out infinite;
+      }
+      @keyframes breath {
+        50% {
+          scale: 1.05;
+        }
+      }
+      .portrait {
+        position: absolute;
+        right: 12vw;
+        bottom: 0;
+        width: var(--W);
+        height: 90%;
+        display: grid;
+        place-items: end center;
+        mix-blend-mode: multiply;
+        -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16%);
+        mask-image: linear-gradient(to top, transparent 0, #000 16%);
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        filter: brightness(1.06) contrast(1.04);
+        will-change: transform;
+      }
+      .portrait .mono {
+        position: absolute;
+        inset: auto 0 0;
+        text-align: center;
+        font: 400 clamp(14rem, 30vw, 30rem)/0.8 var(--serif);
+        color: rgba(184, 65, 109, 0.1);
+        user-select: none;
+      }
+      .portrait.ok .mono {
+        display: none;
+      }
+      .badge {
+        position: absolute;
+        z-index: 3;
+        bottom: 15%;
+        right: calc(12vw + var(--W) - 36px);
+        width: clamp(96px, 9.5vw, 140px);
+      }
+      .badge svg {
+        display: block;
+        width: 100%;
+        animation: spin 24s linear infinite;
+      }
+      .badge text {
+        font: 500 9.5px var(--font);
+        fill: var(--g1);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hero h1 {
+        position: relative;
+        z-index: 2;
+        font-size: clamp(3.4rem, 9.6vw, 9.6rem);
+        line-height: 0.92;
+        max-width: 9ch;
+        will-change: transform;
+      }
+      .hero h1 em {
+        color: var(--g3);
+      }
+      .hero .side {
+        position: absolute;
+        right: var(--pad);
+        z-index: 2;
+        text-align: right;
+        font-size: 1.05rem;
+        line-height: 1.35;
+      }
+      .side.a {
+        top: 34%;
+      }
+      .side.b {
+        bottom: 22%;
+      }
+      .hero .scroll {
+        position: absolute;
+        left: var(--pad);
+        bottom: 30px;
+        z-index: 2;
+        font-size: 0.95rem;
+        color: rgba(43, 22, 32, 0.65);
+      }
+
+      /* statement */
+      .statement {
+        padding: clamp(100px, 16vw, 240px) 0 clamp(60px, 9vw, 120px);
+      }
+      .words {
+        font-size: clamp(2.1rem, 5.2vw, 4.9rem);
+        line-height: 1.1;
+        max-width: 24ch;
+      }
+      .statement p.sub {
+        margin-top: clamp(28px, 4vw, 56px);
+        max-width: 46ch;
+        color: var(--muted);
+        font-size: 1.2rem;
+      }
+
+      /* why */
+      .why {
+        padding: clamp(60px, 9vw, 130px) 0;
+      }
+      .why h2,
+      .tools h2,
+      .work > .wrap > h2,
+      .xp h2,
+      .faq h2 {
+        font-size: clamp(2.8rem, 7vw, 6.6rem);
+      }
+      .why .head {
+        text-align: center;
+        margin-bottom: clamp(50px, 7vw, 100px);
+      }
+      .why .head p {
+        margin-top: 22px;
+        color: var(--muted);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(28px, 4vw, 64px);
+      }
+      .col svg {
+        width: 54px;
+        height: 54px;
+        stroke: var(--g3);
+        fill: none;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        margin-bottom: clamp(40px, 6vw, 90px);
+      }
+      .col h3 {
+        font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+        margin-bottom: 18px;
+      }
+      .col p {
+        color: var(--muted);
+      }
+
+      /* marquee */
+      .marq {
+        border-block: 1px solid var(--line);
+        overflow: hidden;
+        padding: 28px 0;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 12%,
+          #000 88%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 12%,
+          #000 88%,
+          transparent
+        );
+      }
+      .marq div {
+        display: flex;
+        width: max-content;
+        animation: slide 38s linear infinite;
+      }
+      .marq span {
+        font-size: clamp(1.6rem, 3.4vw, 3rem);
+        letter-spacing: -0.03em;
+        color: rgba(43, 22, 32, 0.42);
+        padding-right: clamp(36px, 5vw, 72px);
+        white-space: nowrap;
+      }
+      .marq span::after {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--g2);
+        margin-left: clamp(36px, 5vw, 72px);
+      }
+      @keyframes slide {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* tools cards */
+      .tools {
+        padding: clamp(80px, 11vw, 160px) 0;
+      }
+      .tools .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: clamp(36px, 5vw, 70px);
+      }
+      .tools .top p {
+        color: var(--muted);
+        max-width: 30ch;
+      }
+      .track {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 0 var(--pad) 20px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+      .track::-webkit-scrollbar {
+        display: none;
+      }
+      .card {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        flex: 0 0 min(78vw, 400px);
+        min-height: 500px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: #fff;
+        box-shadow: 0 14px 40px rgba(184, 65, 109, 0.08);
+        overflow: hidden;
+        scroll-snap-align: start;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        left: var(--mx);
+        top: var(--my);
+        transform: translate(-50%, -50%) scale(0.6);
+        background: radial-gradient(
+          circle,
+          var(--g2) 0,
+          rgba(229, 143, 166, 0.4) 45%,
+          transparent 70%
+        );
+        filter: blur(24px);
+        opacity: 0.55;
+        transition:
+          transform 0.5s,
+          opacity 0.5s;
+        pointer-events: none;
+      }
+      .card:hover::before {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      .card > * {
+        position: relative;
+      }
+      .card h3 {
+        font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+        margin-bottom: 22px;
+      }
+      .card ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .card li {
+        padding-left: 22px;
+        position: relative;
+        font-size: 1.1rem;
+      }
+      .card li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.72em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--g3);
+      }
+
+      /* work */
+      .work {
+        padding: clamp(80px, 11vw, 160px) 0;
+        background: linear-gradient(
+          135deg,
+          #f4b6c7 0,
+          #fbdbe4 55%,
+          #fff1f5 100%
+        );
+      }
+      .work > .wrap > h2 {
+        text-align: center;
+        margin-bottom: clamp(50px, 7vw, 110px);
+      }
+      .wgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+      }
+      .plist {
+        position: sticky;
+        top: 34vh;
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 34px;
+        border-left: 1px solid rgba(43, 22, 32, 0.3);
+        padding-left: 30px;
+      }
+      .plist li {
+        position: relative;
+        opacity: 0.5;
+        transition: opacity 0.4s;
+        cursor: pointer;
+      }
+      .plist li::before {
+        content: "";
+        position: absolute;
+        left: -36px;
+        top: 0.55em;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid var(--text);
+        background: transparent;
+        transition: background 0.4s;
+      }
+      .plist li.on {
+        opacity: 1;
+      }
+      .plist li.on::before {
+        background: var(--text);
+      }
+      .plist b {
+        display: block;
+        font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+        line-height: 1.1;
+      }
+      .plist small {
+        font-size: 1rem;
+        color: rgba(43, 22, 32, 0.7);
+      }
+      .pcard {
+        background: rgba(255, 255, 255, 0.66);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        padding: clamp(14px, 2vw, 22px);
+        margin-bottom: clamp(28px, 4vw, 56px);
+      }
+      .shot {
+        position: relative;
+        aspect-ratio: 16/10;
+        border-radius: 22px;
+        overflow: hidden;
+        background: var(--bg-art);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(18px, 3vw, 36px);
+      }
+      .shot img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .shot .dots {
+        display: flex;
+        gap: 7px;
+      }
+      .shot .dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .shot .nm {
+        font-size: clamp(2.8rem, 8vw, 7rem);
+        line-height: 0.95;
+        font-weight: 400;
+        color: #fff;
+        text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+      }
+      .pbody {
+        padding: clamp(20px, 3vw, 34px) clamp(8px, 2vw, 22px) 12px;
+        display: grid;
+        gap: 18px;
+      }
+      .pbody .lead {
+        font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+      }
+      .pbody ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+        color: rgba(43, 22, 32, 0.72);
+        font-size: 1.02rem;
+      }
+      .pbody li {
+        padding-left: 20px;
+        position: relative;
+      }
+      .pbody li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.8em;
+        width: 8px;
+        height: 1px;
+        background: var(--g3);
+      }
+      .stack {
+        color: var(--g3);
+        font-size: 0.98rem;
+      }
+      .btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btns .pill {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+      }
+
+      /* experience list */
+      .xp {
+        padding: clamp(80px, 11vw, 160px) 0;
+      }
+      .xp h2 {
+        margin-bottom: clamp(40px, 6vw, 90px);
+      }
+      .xrow {
+        display: grid;
+        grid-template-columns: 1.2fr 2fr auto;
+        gap: 24px;
+        align-items: baseline;
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+        position: relative;
+        transition: padding 0.4s;
+      }
+      .xrow:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .xrow::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 1px;
+        width: 0;
+        background: var(--g3);
+        transition: width 0.6s;
+      }
+      .xrow:hover::after {
+        width: 100%;
+      }
+      .xrow:hover {
+        padding-left: 16px;
+      }
+      .xrow h3 {
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+      }
+      .xrow p {
+        color: var(--muted);
+      }
+      .xrow p a {
+        color: var(--g3);
+      }
+      .xrow time {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      /* faq */
+      .faq {
+        padding: clamp(60px, 9vw, 130px) 0;
+      }
+      .faq h2 {
+        text-align: center;
+        margin-bottom: clamp(40px, 6vw, 80px);
+      }
+      details.q {
+        border-bottom: 1px solid var(--line);
+      }
+      details.q:first-of-type {
+        border-top: 1px solid var(--line);
+      }
+      details.q summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding: 36px 0;
+        font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+        letter-spacing: -0.02em;
+      }
+      details.q summary::-webkit-details-marker {
+        display: none;
+      }
+      .tog {
+        flex: none;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        position: relative;
+        transition:
+          background 0.4s,
+          border-color 0.4s;
+      }
+      .tog::before,
+      .tog::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 20px;
+        height: 2px;
+        background: var(--text);
+        transform: translate(-50%, -50%);
+        transition: transform 0.4s;
+      }
+      .tog::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      details[open] .tog {
+        background: linear-gradient(135deg, var(--g3), var(--g2));
+        border-color: transparent;
+      }
+      details[open] .tog::before,
+      details[open] .tog::after {
+        background: var(--bg);
+      }
+      details[open] .tog::after {
+        transform: translate(-50%, -50%) rotate(0);
+      }
+      details.q p {
+        padding: 0 90px 38px 0;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 1.2rem;
+        animation: open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes open {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+      }
+
+      /* contact */
+      .contact {
+        padding: var(--pad);
+        padding-top: clamp(40px, 6vw, 90px);
+        background: linear-gradient(
+          to bottom,
+          var(--bg) 0,
+          #fde8ee 55%,
+          #f4b6c7 100%
+        );
+      }
+      .cta {
+        border: 1px solid var(--line);
+        border-radius: 44px;
+        padding: clamp(28px, 4.5vw, 64px);
+        min-height: min(80vh, 640px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr auto;
+        gap: 30px;
+        background:
+          radial-gradient(
+            70% 60% at 85% 110%,
+            rgba(229, 143, 166, 0.45),
+            transparent 70%
+          ),
+          rgba(255, 255, 255, 0.72);
+      }
+      .cta .logo {
+        font-size: clamp(2.8rem, 6vw, 5.6rem);
+        align-self: start;
+      }
+      .cta h2 {
+        font-size: clamp(2rem, 4.4vw, 4rem);
+        text-align: right;
+        margin-left: auto;
+        max-width: 12ch;
+      }
+      .cta .go {
+        grid-column: 2;
+        justify-self: end;
+      }
+      .cta .reach {
+        grid-column: 1;
+        grid-row: 3;
+        align-self: end;
+      }
+      .cta .reach small {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 12px;
+        color: var(--muted);
+      }
+      .cta .reach a {
+        display: block;
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        transition: color 0.3s;
+      }
+      .cta .reach a:hover {
+        color: var(--g3);
+      }
+      .cta .soc {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: end;
+        justify-self: end;
+        display: flex;
+        gap: 12px;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 30px 4px calc(10px + env(safe-area-inset-bottom, 0px));
+        color: rgba(43, 22, 32, 0.7);
+        font-size: 1rem;
+      }
+
+      /* pink overrides */
+      .nav:not(.lt) {
+        background: rgba(255, 250, 251, 0.84);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .badge svg path {
+        stroke: var(--text);
+      }
+      .pcard:nth-of-type(1) .shot {
+        --bg-art: linear-gradient(135deg, #8f2f52, #e58fa6) !important;
+      }
+      .pcard:nth-of-type(2) .shot {
+        --bg-art: linear-gradient(135deg, #6e2a4a, #dc8fb4) !important;
+      }
+      .pcard:nth-of-type(3) .shot {
+        --bg-art: linear-gradient(135deg, #a4455e, #f2b9ac) !important;
+      }
+      .pcard:nth-of-type(4) .shot {
+        --bg-art: linear-gradient(135deg, #7d3b4f, #eaa6b6) !important;
+      }
+      .pcard:nth-of-type(5) .shot {
+        --bg-art: linear-gradient(135deg, #5e2a40, #dba3bc) !important;
+      }
+      @media (max-width: 860px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .col svg {
+          margin-bottom: 28px;
+        }
+        .wgrid {
+          grid-template-columns: 1fr;
+        }
+        .plist {
+          display: none;
+        }
+        .xrow {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .hero {
+          align-items: flex-start;
+          padding-top: 20vh;
+          --W: 90vw;
+        }
+        .hero .side,
+        .ring,
+        .badge {
+          display: none;
+        }
+        .portrait {
+          left: 5vw;
+          right: 5vw;
+          width: auto;
+          height: 64%;
+        }
+        .cta {
+          grid-template-columns: 1fr;
+        }
+        .cta h2 {
+          text-align: left;
+          margin: 0;
+        }
+        .cta .go,
+        .cta .soc {
+          grid-column: 1;
+          justify-self: start;
+        }
+        .cta .reach {
+          grid-row: auto;
+        }
+        .cta .soc {
+          grid-row: auto;
+        }
+        details.q p {
+          padding-right: 0;
+        }
+        .tog {
+          width: 52px;
+          height: 52px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .marq div {
+          animation: none;
+        }
+        .ring,
+        .badge svg {
+          animation: none;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pre" aria-hidden="true"><b id="pn">0</b></div>
+
+    <nav class="nav lt">
+      <a class="logo" href="#top" aria-label="Riya Patel, home"
+        >RIYA<span>PATEL</span></a
+      >
+      <a class="pill mag" href="#contact">Get in touch</a>
+    </nav>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="ring"></div>
+        <!-- PHOTO: your picture is photo.png in this folder. A white background is fine here (it blends in). -->
+        <div class="portrait">
+          <span class="mono" aria-hidden="true">RP</span
+          ><img
+            src="photo.png"
+            alt="Portrait of Riya Patel"
+            onload="this.parentNode.classList.add('ok')"
+            onerror="this.remove()"
+          />
+        </div>
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path
+                id="c"
+                d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
+              />
+            </defs>
+            <text>
+              <textPath href="#c" textLength="286" lengthAdjust="spacing">
+                Full-stack • AI-powered • Real-time •
+              </textPath>
+            </text>
+            <path
+              d="M60 50v20m-7-7 7 7 7-7"
+              fill="none"
+              stroke="#0f2a24"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div class="wrap" style="width: 100%">
+          <h1>
+            <span class="mask"><span>Code that</span></span
+            ><span class="mask"><span>moves in</span></span
+            ><span class="mask"
+              ><span><em>real time</em></span></span
+            >
+          </h1>
+        </div>
+        <div class="side a">AI-powered<br />web apps</div>
+        <div class="side b">Full-stack<br />Developer</div>
+        <div class="scroll">Scroll to explore</div>
+      </section>
+
+      <!-- STATEMENT -->
+      <section class="statement">
+        <div class="wrap">
+          <p class="words">
+            I build products that feel instant: video calls under 200
+            milliseconds, meetings that summarize themselves, and data pipelines
+            that flag trouble as it happens.
+          </p>
+          <p class="sub">
+            Final-year B.Tech student at VIT (Computer Science, Gaming
+            Technology). I work across React, Node.js, AI APIs and Kubernetes,
+            and I'm looking for full-time roles from 2027.
+          </p>
+        </div>
+      </section>
+
+      <!-- WHY -->
+      <section class="why">
+        <div class="wrap">
+          <div class="head">
+            <h2 class="mask"><span>Why work with me?</span></h2>
+            <p>
+              Fast, reliable software, from the first commit to the running
+              cluster.
+            </p>
+          </div>
+          <div class="cols">
+            <div class="col">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+              </svg>
+              <h3>Real-time by default</h3>
+              <p>
+                IntellMeet runs WebRTC and Socket.io video calls at under 200 ms
+                latency, built during my internship at Zidio.
+              </p>
+            </div>
+            <div class="col">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"
+                />
+                <path d="M19 16v4M17 18h4" />
+              </svg>
+              <h3>AI that does real work</h3>
+              <p>
+                Whisper transcription and GPT summaries cut manual meeting
+                follow-up by 40 to 60 percent.
+              </p>
+            </div>
+            <div class="col">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5" />
+              </svg>
+              <h3>Shipped like a product</h3>
+              <p>
+                Docker, Kubernetes, GitHub Actions CI/CD, plus Prometheus and
+                Grafana so I can see how it behaves in production.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marq" aria-hidden="true">
+        <div>
+          <span>React 19</span><span>Node.js</span><span>TypeScript</span
+          ><span>MongoDB</span><span>WebRTC</span><span>Python</span
+          ><span>Docker</span><span>Kubernetes</span><span>OpenAI</span
+          ><span>FastAPI</span><span>Kafka</span><span>Unity</span>
+          <span>React 19</span><span>Node.js</span><span>TypeScript</span
+          ><span>MongoDB</span><span>WebRTC</span><span>Python</span
+          ><span>Docker</span><span>Kubernetes</span><span>OpenAI</span
+          ><span>FastAPI</span><span>Kafka</span><span>Unity</span>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <section class="tools">
+        <div class="wrap top">
+          <h2 class="mask"><span>My toolkit</span></h2>
+          <p>Drag or scroll sideways. Hover a card.</p>
+        </div>
+        <div class="track">
+          <div class="card">
+            <h3>Frontend</h3>
+            <ul>
+              <li>React 19, TypeScript</li>
+              <li>Tailwind CSS, HTML5, CSS3</li>
+              <li>Socket.io clients</li>
+              <li>Leaflet maps</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Backend and real-time</h3>
+            <ul>
+              <li>Node.js, Express.js</li>
+              <li>FastAPI, REST APIs</li>
+              <li>WebRTC, Socket.io</li>
+              <li>MongoDB, MariaDB</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>AI and data</h3>
+            <ul>
+              <li>OpenAI Whisper and GPT</li>
+              <li>Scikit-learn, TensorFlow</li>
+              <li>Kafka, Spark Streaming</li>
+              <li>Airflow, PostgreSQL</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>DevOps and cloud</h3>
+            <ul>
+              <li>Docker, Kubernetes</li>
+              <li>GitHub Actions CI/CD</li>
+              <li>Prometheus, Grafana</li>
+              <li>AWS, Vercel</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Games and 3D</h3>
+            <ul>
+              <li>Unity, C#</li>
+              <li>Blender</li>
+              <li>Java, C++</li>
+              <li>Gaming Technology at VIT</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="work" id="work">
+        <div class="wrap">
+          <h2 class="mask"><span>Selected work</span></h2>
+          <div class="wgrid">
+            <ul class="plist" aria-label="Projects">
+              <li class="on" data-i="0">
+                <b>IntellMeet</b><small>AI meetings, 2026</small>
+              </li>
+              <li data-i="1">
+                <b>CryptoFlow</b><small>Streaming data and ML, 2026</small>
+              </li>
+              <li data-i="2">
+                <b>SafeRoute AI</b><small>Safer navigation, 2026</small>
+              </li>
+              <li data-i="3">
+                <b>AgriSense AI</b><small>IoT crop advisory</small>
+              </li>
+              <li data-i="4">
+                <b>Lumen Skincare</b><small>Skincare web app</small>
+              </li>
+            </ul>
+            <div>
+              <article class="pcard">
+                <div
+                  class="shot"
+                  style="--bg-art: linear-gradient(135deg, #1c4a3f, #8fbfa8)"
+                >
+                  <img
+                    src="img/intellmeet.png"
+                    alt="IntellMeet screenshot"
+                    onerror="this.remove()"
+                  />
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <div class="nm">IntellMeet</div>
+                </div>
+                <div class="pbody">
+                  <p class="lead">
+                    An AI meeting platform that records, transcribes and
+                    summarizes video calls, then turns them into tasks.
+                  </p>
+                  <ul>
+                    <li>
+                      Real-time video over WebRTC and Socket.IO, with Kanban
+                      boards and analytics.
+                    </li>
+                    <li>
+                      Whisper transcription and GPT summaries with action items.
+                    </li>
+                    <li>
+                      Deployed on Vercel, with Docker and Kubernetes for the
+                      deployment workflow.
+                    </li>
+                  </ul>
+                  <div class="stack">
+                    React 19, Node.js, MongoDB, WebRTC, Docker, Kubernetes
+                  </div>
+                  <div class="btns">
+                    <a
+                      class="pill"
+                      href="https://intellmeet-pi.vercel.app/"
+                      target="_blank"
+                      rel="noopener"
+                      >Live demo</a
+                    ><a
+                      class="pill ghost"
+                      href="https://github.com/riya040204/intellmeet"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="pcard">
+                <div
+                  class="shot"
+                  style="--bg-art: linear-gradient(135deg, #262b49, #8d93c9)"
+                >
+                  <img
+                    src="img/cryptoflow.png"
+                    alt="CryptoFlow screenshot"
+                    onerror="this.remove()"
+                  />
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <div class="nm">CryptoFlow</div>
+                </div>
+                <div class="pbody">
+                  <p class="lead">
+                    A live cryptocurrency pipeline that flags unusual price
+                    movements as they happen.
+                  </p>
+                  <ul>
+                    <li>
+                      Kafka and Spark Structured Streaming feed market data into
+                      PostgreSQL.
+                    </li>
+                    <li>
+                      An Isolation Forest model detects anomalies and shows
+                      alerts on a Streamlit dashboard.
+                    </li>
+                    <li>
+                      Docker Compose, Airflow scheduling, automated tests and
+                      GitHub Actions CI.
+                    </li>
+                  </ul>
+                  <div class="stack">
+                    Python, Kafka, Spark, PostgreSQL, Airflow, Scikit-learn
+                  </div>
+                  <div class="btns">
+                    <a
+                      class="pill"
+                      href="https://cryptoflow-by-riya17.streamlit.app/"
+                      target="_blank"
+                      rel="noopener"
+                      >Live demo</a
+                    ><a
+                      class="pill ghost"
+                      href="https://github.com/riya040204/cryptoflow"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="pcard">
+                <div
+                  class="shot"
+                  style="--bg-art: linear-gradient(135deg, #4b3d2c, #dcc7a6)"
+                >
+                  <img
+                    src="img/saferoute.png"
+                    alt="SafeRoute AI screenshot"
+                    onerror="this.remove()"
+                  />
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <div class="nm">SafeRoute AI</div>
+                </div>
+                <div class="pbody">
+                  <p class="lead">
+                    A navigation app for two-wheeler riders and solo commuters
+                    that picks the safer route, not just the shortest.
+                  </p>
+                  <ul>
+                    <li>
+                      Scores routes by distance and street lighting from
+                      OpenStreetMap and Overpass.
+                    </li>
+                    <li>
+                      OSRM for routing, Nominatim for search and GPS navigation.
+                    </li>
+                    <li>
+                      A modular scoring pipeline that falls back gracefully when
+                      an API fails.
+                    </li>
+                  </ul>
+                  <div class="stack">
+                    FastAPI, React, Leaflet, OpenStreetMap, OSRM
+                  </div>
+                  <div class="btns">
+                    <a
+                      class="pill"
+                      href="https://saferoute-ai-eight.vercel.app/"
+                      target="_blank"
+                      rel="noopener"
+                      >Live demo</a
+                    ><a
+                      class="pill ghost"
+                      href="https://github.com/riya040204/saferoute-ai"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="pcard">
+                <div
+                  class="shot"
+                  style="--bg-art: linear-gradient(135deg, #3b4a22, #c9d49a)"
+                >
+                  <img
+                    src="img/agrisense.png"
+                    alt="AgriSense AI screenshot"
+                    onerror="this.remove()"
+                  />
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <div class="nm">AgriSense AI</div>
+                </div>
+                <div class="pbody">
+                  <p class="lead">
+                    An IoT-based crop advisory system for soybean and wheat
+                    farmers in Madhya Pradesh.
+                  </p>
+                  <ul>
+                    <li>Reads soil and NPK sensor data from the field.</li>
+                    <li>
+                      Generates real-time irrigation and nutrient
+                      recommendations for each crop.
+                    </li>
+                  </ul>
+                  <div class="stack">Dart, IoT sensor data</div>
+                  <div class="btns">
+                    <a
+                      class="pill"
+                      href="https://github.com/riya040204/agrisense-ai"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="pcard">
+                <div
+                  class="shot"
+                  style="--bg-art: linear-gradient(135deg, #4a2f3a, #e8c9c9)"
+                >
+                  <img
+                    src="img/lumen.png"
+                    alt="Lumen Skincare screenshot"
+                    onerror="this.remove()"
+                  />
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <div class="nm">Lumen Skincare</div>
+                </div>
+                <div class="pbody">
+                  <p class="lead">
+                    A skincare-focused web project built with TypeScript.
+                  </p>
+                  <div class="stack">TypeScript</div>
+                  <div class="btns">
+                    <a
+                      class="pill"
+                      href="https://github.com/riya040204/lumen-skincare"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="xp">
+        <div class="wrap">
+          <h2 class="mask"><span>Experience and education</span></h2>
+          <div class="xrow">
+            <h3>Full-Stack Intern, Zidio Development</h3>
+            <p>
+              Built IntellMeet on the MERN stack with WebRTC at under 200 ms
+              latency, added Whisper and GPT, and set up Docker, Kubernetes,
+              CI/CD, Prometheus and Grafana. Bangalore, India.
+            </p>
+            <time>May to Aug 2026</time>
+          </div>
+          <div class="xrow">
+            <h3>B.Tech, Vellore Institute of Technology</h3>
+            <p>Computer Science Engineering (Gaming Technology). CGPA 8.71.</p>
+            <time>2023 to 2027</time>
+          </div>
+          <div class="xrow">
+            <h3>OCI Generative AI Professional</h3>
+            <p>
+              Oracle Cloud Infrastructure certification.
+              <a
+                href="https://YOUR-ORACLE-CERT-LINK"
+                target="_blank"
+                rel="noopener"
+                >View credential</a
+              >
+            </p>
+            <time>2025 to 2027</time>
+          </div>
+          <div class="xrow">
+            <h3>AWS Technical Essentials</h3>
+            <p>
+              Amazon Web Services certification.
+              <a
+                href="https://YOUR-AWS-CERT-LINK"
+                target="_blank"
+                rel="noopener"
+                >View credential</a
+              >
+            </p>
+            <time>2025</time>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq">
+        <div class="wrap" style="max-width: 1100px">
+          <h2 class="mask"><span>Quick answers</span></h2>
+          <details class="q" name="faq" open>
+            <summary>
+              Who is Riya and what does she build?<span class="tog"></span>
+            </summary>
+            <p>
+              I'm a final-year computer science student and full-stack
+              developer. I build AI-powered and real-time web apps, from the
+              React interface to the container that runs it.
+            </p>
+          </details>
+          <details class="q" name="faq">
+            <summary>
+              What roles are you looking for?<span class="tog"></span>
+            </summary>
+            <p>
+              Full-time full-stack or AI-integration engineering roles starting
+              in 2027. I'm also open to internships before then.
+            </p>
+          </details>
+          <details class="q" name="faq">
+            <summary>
+              What have you shipped so far?<span class="tog"></span>
+            </summary>
+            <p>
+              IntellMeet, an AI meeting platform built during my Zidio
+              internship, plus CryptoFlow (a streaming anomaly-detection
+              pipeline) and SafeRoute AI (safety-aware routing). All three have
+              live demos above.
+            </p>
+          </details>
+          <details class="q" name="faq">
+            <summary>
+              Can you work with a team and existing code?<span
+                class="tog"
+              ></span>
+            </summary>
+            <p>
+              Yes. My internship used GitHub Actions CI/CD, containerized
+              deployments and monitoring, so I'm used to working in a shared,
+              production-style workflow.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="cta">
+        <a class="logo" href="#top">RIYA<span>PATEL</span></a>
+        <h2>Ready to build something together?</h2>
+        <a class="pill mag go" href="mailto:rp.riyapatel20@gmail.com"
+          >Get in touch</a
+        >
+        <div class="reach">
+          <small>Reach out</small
+          ><a href="mailto:rp.riyapatel20@gmail.com"
+            >rp.riyapatel20@gmail.com</a
+          >
+        </div>
+        <div class="soc">
+          <a
+            class="pill ghost"
+            href="https://www.linkedin.com/in/riya-patel-a0a636313"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          ><a
+            class="pill ghost"
+            href="https://github.com/riya040204"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </div>
+      </div>
+      <footer>
+        <span>Copyright &copy; Riya Patel 2026</span><span>Vellore, India</span>
+      </footer>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        var $ = function (s, c) {
+            return (c || document).querySelector(s);
+          },
+          $$ = function (s, c) {
+            return Array.prototype.slice.call(
+              (c || document).querySelectorAll(s),
+            );
+          };
+        var root = document.documentElement;
+
+        /* cursor glow on tool cards */
+        $$(".card").forEach(function (c) {
+          c.addEventListener("pointermove", function (e) {
+            var r = c.getBoundingClientRect();
+            c.style.setProperty("--mx", e.clientX - r.left + "px");
+            c.style.setProperty("--my", e.clientY - r.top + "px");
+          });
+        });
+
+        /* magnetic buttons */
+        $$(".mag").forEach(function (b) {
+          b.addEventListener("pointermove", function (e) {
+            var r = b.getBoundingClientRect();
+            b.style.transform =
+              "translate(" +
+              (e.clientX - r.left - r.width / 2) * 0.25 +
+              "px," +
+              (e.clientY - r.top - r.height / 2) * 0.35 +
+              "px)";
+          });
+          b.addEventListener("pointerleave", function () {
+            b.style.transform = "";
+          });
+        });
+
+        /* nav switches colors over the light hero */
+        var nav = $(".nav");
+        if ("IntersectionObserver" in window)
+          new IntersectionObserver(
+            function (e) {
+              nav.classList.toggle("lt", e[0].isIntersecting);
+            },
+            { rootMargin: "0px 0px -92% 0px" },
+          ).observe($(".hero"));
+
+        /* active project in the sticky list */
+        var items = $$(".plist li"),
+          cards = $$(".pcard");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) {
+                  var i = cards.indexOf(e.target);
+                  items.forEach(function (li, n) {
+                    li.classList.toggle("on", n === i);
+                  });
+                }
+              });
+            },
+            { rootMargin: "-45% 0px -45% 0px" },
+          );
+          cards.forEach(function (c) {
+            io.observe(c);
+          });
+        }
+        items.forEach(function (li, i) {
+          li.addEventListener("click", function () {
+            cards[i].scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        /* drag-to-scroll for the toolkit track (mouse only) */
+        var tr = $(".track"),
+          down = false,
+          sx = 0,
+          sl = 0;
+        tr.addEventListener("pointerdown", function (e) {
+          if (e.pointerType !== "mouse") return;
+          down = true;
+          sx = e.clientX;
+          sl = tr.scrollLeft;
+          tr.style.scrollSnapType = "none";
+        });
+        addEventListener("pointerup", function () {
+          down = false;
+          tr.style.scrollSnapType = "";
+        });
+        tr.addEventListener("pointermove", function (e) {
+          if (down) tr.scrollLeft = sl - (e.clientX - sx);
+        });
+
+        /* GSAP animations (skipped if the CDN fails or the visitor prefers reduced motion) */
+        var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        if (!window.gsap || !window.ScrollTrigger || reduce) return;
+        gsap.registerPlugin(ScrollTrigger);
+        root.classList.add("g", "lock");
+
+        var n = $("#pn"),
+          o = { v: 0 },
+          tl = gsap.timeline({
+            onComplete: function () {
+              root.classList.remove("lock");
+              ScrollTrigger.refresh();
+            },
+          });
+        tl.from(
+          ".portrait",
+          { scale: 1.18, opacity: 0, duration: 1.6, ease: "power3.out" },
+          0,
+        )
+          .from(
+            ".hero h1 .mask>span",
+            {
+              yPercent: 115,
+              duration: 1.2,
+              stagger: 0.12,
+              ease: "power4.out",
+              paused: false,
+            },
+            1.9,
+          )
+          .from(
+            ".nav,.hero .side,.hero .scroll",
+            {
+              opacity: 0,
+              y: -18,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: "power2.out",
+            },
+            2.3,
+          )
+          .from(
+            ".ring,.badge",
+            { scale: 0.7, opacity: 0, duration: 1.6, ease: "power3.out" },
+            2.2,
+          )
+          .to(
+            o,
+            {
+              v: 100,
+              duration: 1.5,
+              ease: "power2.inOut",
+              onUpdate: function () {
+                n.textContent = Math.round(o.v);
+              },
+            },
+            0,
+          )
+          .to(
+            ".pre",
+            { yPercent: -100, duration: 1, ease: "power4.inOut" },
+            1.6,
+          )
+          .set(".pre", { display: "none" });
+
+        /* hero parallax */
+        gsap.to(".portrait img", {
+          yPercent: 14,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        gsap.to(".hero h1", {
+          yPercent: -22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        /* statement: words light up as you scroll */
+        $$(".words").forEach(function (el) {
+          el.innerHTML = el.textContent
+            .trim()
+            .split(/\s+/)
+            .map(function (w) {
+              return "<span>" + w + "</span>";
+            })
+            .join(" ");
+          gsap.fromTo(
+            $$("span", el),
+            { opacity: 0.14 },
+            {
+              opacity: 1,
+              stagger: 0.12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 82%",
+                end: "bottom 50%",
+                scrub: true,
+              },
+            },
+          );
+        });
+
+        /* headings slide up out of a mask */
+        $$("section h2.mask>span").forEach(function (s) {
+          gsap.from(s, {
+            yPercent: 115,
+            duration: 1.1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: s, start: "top 90%" },
+          });
+        });
+
+        /* three columns, project cards, rows */
+        gsap.from(".col", {
+          y: 50,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.15,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".cols", start: "top 80%" },
+        });
+        gsap.from(".card", {
+          x: 80,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".track", start: "top 85%" },
+        });
+        $$(".pcard").forEach(function (c) {
+          gsap.from(c, {
+            y: 90,
+            opacity: 0,
+            duration: 1.1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: c, start: "top 88%" },
+          });
+          gsap.fromTo(
+            $(".shot .nm", c),
+            { xPercent: -8 },
+            {
+              xPercent: 8,
+              ease: "none",
+              scrollTrigger: {
+                trigger: c,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
+        });
+        gsap.from(".xrow", {
+          y: 40,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".xp .xrow", start: "top 88%" },
+        });
+        gsap.from(".cta", {
+          y: 80,
+          opacity: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".cta", start: "top 90%" },
+        });
+      })();
+    </script>
+  </body>
+</html>
